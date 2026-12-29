@@ -29,6 +29,8 @@
 
   $('#study-list').innerHTML = STUDY.map(s => `<article style="--c:${s.color}"><span>${s.kind}</span><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
 
+  $('#certs').innerHTML = STUDY.filter(s => s.kind === 'Certification').map(s => `<a href="#study"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.500 20 5.500v6c0 5-3.400 8.300-8 10-4.600-1.700-8-5-8-10v-6Zm-3.500 9.300 2.500 2.500 4.700-4.900"/></svg>${s.title}</a>`).join('');
+
   /* Contact: add the address once EMAIL is set in content.js */
   if (EMAIL) {
     const link = 'mailto:' + EMAIL;

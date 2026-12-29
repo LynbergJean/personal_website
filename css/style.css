@@ -41,6 +41,9 @@ h1{font-size:clamp(52px,7.4vw,92px);line-height:1;font-weight:800;letter-spacing
 h1 em{font-family:var(--serif);font-weight:400;color:var(--coral);letter-spacing:-.03em}
 .lead{text-wrap:balance;margin-top:28px;font-size:clamp(20px,2.6vw,25px);line-height:1.5}
 .lead b{font-weight:500}.g{color:var(--green)}.y{color:var(--yellow)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.certs a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 16px 6px 12px;border:1px solid rgb(124 183 255/.5);border-radius:30px;background:#0b131d;font-size:15px;font-weight:600;transition:border-color .2s}
+.certs a:hover{border-color:#7cb7ff}.certs svg{width:20px;height:20px;color:#7cb7ff}
 .typed{margin-top:18px;color:var(--soft);font-size:18px;min-height:3.2em}
 .caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.18em;background:var(--coral);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -143,7 +146,7 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
 #hits a[aria-selected=true]{background:#232927}#hits p{padding:20px 12px;color:var(--soft)}
 
 @media(max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:30px;text-align:center}.photo{order:0;width:min(270px,68vw);margin:auto}.cta{justify-content:center}.rings{left:50%;top:30%}
+  .hero{grid-template-columns:minmax(0,1fr);gap:30px;text-align:center}.photo{order:0;width:min(210px,54vw);margin:auto}.cta,.certs{justify-content:center}.rings{left:50%;top:30%}
   html{scroll-padding-top:76px}
   nav,.solid nav{height:64px;justify-content:space-between}
   .social{position:static;translate:none;margin-left:-9px}
@@ -152,6 +155,7 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
   .links.open{display:grid}.links .gap{display:none}.links a{justify-self:start}
 }
 @media(max-width:640px){
+  .float{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.float:has(.show){opacity:1;visibility:visible}
   .find kbd{display:none}
   .find{padding-right:26px}
   .timeline{padding-left:26px}.timeline::before{left:5px}.job::before{left:-27px}
