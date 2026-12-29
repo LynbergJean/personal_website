@@ -14,7 +14,7 @@ const RESUME = '';
 const FACTS = [
   { label: 'Experience', text: "NASA L'SPACE, CDH Engineer Intern", href: '#experience' },
   { label: 'Education', text: 'Computer Science graduate, University of South Florida', href: '#study' },
-  { label: 'Built', text: 'An AI agent that answers questions over 24 million rows', href: '#projects' },
+  { label: 'Built', text: 'QueryProof, an AI agent over 7 million flights', href: '#projects' },
 ];
 
 // `hidden: true` keeps an entry off the site until its details are ready.
@@ -38,17 +38,19 @@ const JOBS = [
 ];
 
 // The first project gets the large card. When one is deployed, put its address in `demo` to add a Live demo link.
+// `page` adds a case study button.
 const PROJECTS = [
   {
-    name: 'QueryProof', color: '#7dffa0', repo: 'QueryProof', demo: '',
-    text: 'Ask a question about US air travel in plain English and get an answer backed by real government data, with the SQL shown.',
+    name: 'QueryProof', color: '#7dffa0', repo: 'QueryProof', demo: '', page: 'queryproof.html',
+    image: 'img/queryproof-approve.jpg', alt: 'QueryProof showing the SQL it wrote and waiting for approval before running it',
+    text: 'Ask about 7 million US flights in plain English. It writes the SQL, shows it to you before it runs, and answers.',
+    stats: [['39 of 41', 'test questions right'], ['20 of 20', 'test attacks stopped'], ['31%', 'cheaper with model routing'], ['527', 'automated tests']],
     points: [
-      '<b>24 million rows in 21 tables</b> of 2025 flights, fares, fleets and weather, loaded into Oracle.',
-      '<b>Model-written SQL is never trusted.</b> A guard checks it against an allow-list, then it runs on a read-only account.',
-      '<b>Measured, not guessed.</b> A suite of 140 test questions includes vague, unanswerable and hostile ones. Search finds 93% of the reference topics a question needs across all 21 tables.',
+      '<b>Built solo, end to end:</b> agent, evals, backend, security and frontend.',
+      '<b>Safe by design.</b> Each person can only reach the tables they were granted, enforced by the database, not the prompt.',
+      '<b>Measured, not guessed.</b> Saved test runs showed my first model router cost more and scored lower, so I fixed it.',
     ],
-    flow: ['Question', 'Search the data guide', 'Agent writes SQL', 'Guard checks it', 'Oracle, read-only', 'Answer with its SQL'],
-    tags: ['Python', 'SQL', 'Oracle', 'Gemini API', 'Docker'],
+    tags: ['Python', 'SQL', 'LangGraph', 'LangChain', 'Gemini API', 'FastAPI', 'Oracle', 'MongoDB', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
   },
   {
     name: 'Employee Management System', art: 'staff', color: '#d9a7ff', repo: 'Employee-management-system', demo: '',
@@ -85,8 +87,8 @@ const PROJECTS = [
 const SKILLS = {
   'Languages': ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C', 'C++'],
   'Frameworks': ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Flask', 'Spring Boot'],
-  'AI and data': ['PyTorch', 'Gemini API', 'Pinecone', 'PostgreSQL', 'MongoDB', 'Oracle', 'Supabase'],
-  'Cloud and DevOps': ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'],
+  'AI and data': ['LangGraph', 'LangChain', 'Gemini API', 'PyTorch', 'Pinecone', 'PostgreSQL', 'MongoDB', 'Oracle', 'Supabase'],
+  'Cloud and DevOps': ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
   'Tools': ['Git', 'Jira', 'Postman', 'Swagger'],
 };
 
