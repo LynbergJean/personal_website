@@ -32,7 +32,7 @@
 <header id="top-bar">
   <nav aria-label="Main">
     <div class="links" id="nav-links">
-      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#more">More</a>
+      <a href="#home">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
       <span class="gap" aria-hidden="true"></span>
       <a href="#skills">Skills</a><a href="#study">Study</a><a href="#contact">Contact</a>
     </div>
@@ -51,7 +51,7 @@
     <div class="hero">
       <h1>Lynberg <em>Jean</em></h1>
       <p class="lead"><b class="g">Software engineer</b> and <b class="y">Computer Science student</b> at the University of South Florida, building with <b class="g">applied AI</b> and the <b class="g">cloud</b>.</p>
-      <p class="typed"><span class="sr">I build AI agents, search tools, websites and job queues.</span><span aria-hidden="true">I build <span id="typed">AI agents that check their own SQL</span><i class="caret"></i></span></p>
+      <p class="typed"><span class="sr">I build AI agents, search tools and websites.</span><span aria-hidden="true">I build <span id="typed">AI agents that check their own SQL</span><i class="caret"></i></span></p>
       <div class="cta">
         <a class="pill" href="#projects">Explore my work <span><svg><use href="#i-out"/></svg></span></a>
         <button class="pill find" data-search><svg><use href="#i-search"/></svg> Search everything here <kbd>⌘K</kbd></button>
@@ -70,17 +70,9 @@
       <p>Live demos are on the way. The code is on GitHub now.</p>
     </div>
     <div class="rail dim" id="rail" tabindex="0" role="group" aria-label="Projects, scroll sideways"></div>
-    <div class="wrap controls">
-      <button id="prev" aria-label="Previous project"><svg><use href="#i-left"/></svg></button>
-      <div class="track" aria-hidden="true"><i id="thumb"></i></div>
-      <button id="next" aria-label="Next project"><svg><use href="#i-right"/></svg></button>
+    <div class="wrap">
+      <div id="bar" role="scrollbar" tabindex="0" aria-label="Scroll projects" aria-controls="rail" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="thumb"></i></div>
     </div>
-  </section>
-
-  <section id="more" class="wrap">
-    <h2>More builds</h2>
-    <div class="rows dim" id="archive"></div>
-    <a class="pill small" href="https://github.com/LynbergJean?tab=repositories">See every repository <span><svg><use href="#i-out"/></svg></span></a>
   </section>
 
   <section id="skills" class="wrap">

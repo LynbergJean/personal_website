@@ -19,7 +19,7 @@ header{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
 header.solid{background:rgb(0 0 0/.88);backdrop-filter:blur(10px)}
 nav{position:relative;width:min(1000px,100% - 40px);height:84px;margin:auto;display:flex;align-items:center;justify-content:center;transition:height .3s}
 .solid nav{height:64px}
-.links{display:grid;grid-template-columns:92px 76px 46px 150px 46px 46px 92px;column-gap:28px;align-items:center}
+.links{display:grid;grid-template-columns:50px 92px 68px 150px 68px 92px 50px;column-gap:28px;align-items:center}
 .links a{position:relative;padding:12px 0;justify-self:center}
 .links a::after{content:"";position:absolute;left:0;bottom:8px;width:100%;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover::after,.links a.on::after{transform:scaleX(1)}
@@ -82,7 +82,7 @@ h3{font-size:22px;line-height:1.25;font-weight:700}
 .rail::-webkit-scrollbar{display:none}
 .proj{flex:0 0 min(420px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
 .proj:hover,.proj.hit{border-color:var(--c)}
-.art{height:200px;background:color-mix(in srgb,var(--c) 13%,#000);color:var(--c)}
+.art{height:160px;background:color-mix(in srgb,var(--c) 13%,#000);color:var(--c)}
 .art svg{width:100%;height:100%}
 .body{display:flex;flex-direction:column;gap:12px;padding:24px;flex:1}
 .body p{color:var(--soft)}.body .fact{color:#fff;font-weight:600}
@@ -90,17 +90,12 @@ h3{font-size:22px;line-height:1.25;font-weight:700}
 .go{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:15px}
 .go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.go a svg{width:13px;height:13px}.go a:hover{color:var(--c)}
 .soon{color:var(--soft)}
-.controls{display:flex;align-items:center;gap:18px;margin-top:6px}
-.controls button,.float>*{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--card);flex:none}
-.controls button:hover,.float>*:hover{border-color:#fff}.controls button:disabled{opacity:.35;cursor:default}
-.track{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-#thumb{display:block;height:100%;width:30%;border-radius:3px;background:var(--green)}
-
-/* More builds */
-.rows{margin:44px 0 34px;border-top:1px solid var(--line);text-align:left}
-.rows a{display:grid;grid-template-columns:240px 1fr 22px;gap:24px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line)}
-.rows p{color:var(--soft)}.rows svg{width:15px;height:15px;transition:transform .2s}.rows a:hover svg{transform:translate(3px,-3px)}
-#more{text-align:center}
+#bar{position:relative;height:44px;cursor:grab;touch-action:none}
+#bar::before,#thumb{content:"";position:absolute;top:16px;height:12px;border-radius:12px}
+#bar::before{left:0;right:0;background:var(--line)}
+#thumb{left:0;width:50%;background:var(--green)}
+#bar:hover #thumb{background:#a5ffbf}#bar.held{cursor:grabbing}
+.float>*{border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--card);flex:none}.float>*:hover{border-color:#fff}
 
 /* Skills */
 #skill-rows{margin-top:40px;border-top:1px solid var(--line)}
@@ -160,7 +155,6 @@ dialog::backdrop{background:rgb(0 0 0/.72)}
   .job summary,.job .flat{grid-template-columns:48px 1fr;gap:6px 16px;padding:20px}
   .mark{width:48px;height:48px;font-size:27px;grid-row:span 2}.date{grid-column:2}.role,.sum{grid-column:1/-1}.plus{grid-column:2}
   .job ul{padding:0 20px 22px 38px}
-  .rows a{grid-template-columns:1fr 20px;gap:6px 14px}.rows p{grid-column:1;grid-row:2}
   .skill{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}.ways{grid-auto-flow:row;margin-top:30px}.branches{display:none}
 }
