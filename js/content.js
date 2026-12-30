@@ -37,7 +37,7 @@ const JOBS = [
   },
 ];
 
-// A project with an `image` gets a large card. `size` is the image's width and height. When one is deployed, put its address in `demo` to add a Live demo link.
+// A project shows its `image`, or a drawing named in `art`. `size` is the image's width and height. When one is deployed, put its address in `demo` to add a Live demo link.
 // `page` adds a case study button.
 const PROJECTS = [
   {
@@ -65,14 +65,16 @@ const PROJECTS = [
     tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'MongoDB', 'Docker', 'AWS', 'Terraform'],
   },
   {
-    name: 'FitFindr', art: 'fit', color: '#ff8a65', repo: 'AI-fit-findr', demo: '',
-    text: 'A shopping assistant that finds secondhand clothes and styles them with what you own.',
+    name: 'FitFindr', color: '#ff8a65', repo: 'AI-fit-findr', demo: 'https://fitfindr.13-219-149-188.sslip.io', page: 'fitfindr.html',
+    image: 'img/fitfindr-outfits.jpg', size: [1320, 1090], alt: 'FitFindr suggesting outfits for a job interview, made only of pieces in the closet',
+    text: "Search secondhand clothes in plain English, then get outfits built only from what's in your closet.",
+    stats: [['377', 'listings with real photos'], ['30 of 30', 'occasion checks right'], ['0.1 s', 'search startup, was 5.9'], ['73', 'behavior tests']],
     points: [
-      'Semantic search finds pieces by meaning, not exact words.',
-      'Reads your wardrobe from photos and tags each item.',
-      'Warns you when a new piece is too close to one you have.',
+      '<b>The outfit planner can\'t invent clothes.</b> The AI picks outfit pieces by number, and the server drops any that aren\'t in your closet.',
+      '<b>Safe to leave public.</b> It refuses off-topic requests, caps AI use, and deletes your photos when you leave.',
+      '<b>Grew from a course starter kit.</b> I wrote the semantic search, rewrote the agent and put it online.',
     ],
-    tags: ['Python', 'Gemini API', 'Pinecone', 'Gradio'],
+    tags: ['Python', 'Gemini API', 'Pinecone', 'Gradio', 'Docker', 'AWS'],
   },
   {
     name: 'Pinellas Christian Center', art: 'church', color: '#f4dd5b', repo: 'pinellas-christian-center', demo: '',
