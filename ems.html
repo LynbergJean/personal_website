@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System case study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Lynberg Jean">
+<meta name="description" content="How Lynberg Jean built an employee directory where every company gets a private workspace and every permission is checked on the server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case" style="--c:#d9a7ff">
+<header class="solid"><nav aria-label="Main"><a class="back" href="index.html">Lynberg <em>Jean</em></a><a class="pill plain" href="https://github.com/LynbergJean/Employee-management-system">View code</a></nav></header>
+<main>
+  <section class="wrap top">
+    <h1>Employee Management System</h1>
+    <p class="lead">An employee directory where each company gets a private workspace and decides exactly what every person can do.</p>
+    <p class="by">Built solo: backend, frontend, security and deployment to AWS.</p>
+    <div class="cta"><a class="pill plain" href="https://ems.13-219-149-188.sslip.io">Try it live</a></div>
+    <dl class="stats">
+      <div><dt>150</dt><dd>backend tests</dd></div>
+      <div><dt>96%</dt><dd>of backend code covered by tests</dd></div>
+      <div><dt>59</dt><dd>tests just for access and privacy between companies</dd></div>
+      <div><dt>1 request</dt><dd>for a removed permission to take effect</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Why it exists</h2>
+    <p>Adding, editing and deleting records is the easy part. I built this to work on the harder parts of a business app: <b>who is allowed to change what, how one company's data stays hidden from another, and whether the running system behaves like the tests say it does.</b></p>
+  </section>
+
+  <section class="wrap">
+    <h2>What using it looks like</h2>
+    <div class="shots">
+      <figure><img src="img/ems-team.jpg" width="1501" height="1001" alt="The Team page, a table of people with a checkbox for each of five permissions"><figcaption>Admins switch five permissions per person. A change applies right away, even to someone already signed in.</figcaption></figure>
+      <figure><img src="img/ems-people.jpg" width="1530" height="1020" alt="The People page, a searchable table of employees with department, job title and status"><figcaption>The staff directory, with search, filters and export.</figcaption></figure>
+    </div>
+    <p class="fine">Real screens from the current version, filled with made-up sample people.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What happens on every request</h2>
+    <ol class="steps">
+      <li><b>The front door.</b> Caddy handles HTTPS, and nginx serves the site and passes API calls on.</li>
+      <li><b>Rate limits.</b> Five login attempts a minute are allowed. The sixth is refused.</li>
+      <li><b>Who are you?</b> The API checks your signed login token and looks you up in the database.</li>
+      <li class="key"><b>Are you allowed?</b> It checks the one permission this action needs, using what the database says now.</li>
+      <li><b>Only your company.</b> Every query is limited to your workspace. Anyone else's records come back as not found.</li>
+      <li><b>The database.</b> MongoDB requires a password and can't be reached from the internet.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>Why I moved off serverless</h2>
+    <p>I first deployed it with Terraform to AWS Lambda, API Gateway, CloudFront and S3. It worked, but it was the wrong fit, so I moved it to Docker containers on one EC2 server.</p>
+    <div class="cols">
+      <article><h3>Rate limits didn't add up</h3><p>Each Lambda copy kept its own count, so the real login limit was looser than the one I had tested.</p></article>
+      <article><h3>Startup steps never ran</h3><p>The code that creates database indexes was skipped, so the rule against duplicate records was missing its last line of defense.</p></article>
+      <article><h3>It needed a server anyway</h3><p>The database already ran on an always-on machine. Now all three containers idle at about 303 MB of memory.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What went wrong, and what I learned</h2>
+    <div class="cols">
+      <article><h3>The signing key had a public default</h3><p>Anyone reading the code could have forged a login. The app now refuses to start without a private key, and ten tests cover its settings.</p></article>
+      <article><h3>I lost a database server</h3><p>It was deleted outside Terraform and had no backup. Infrastructure you can rebuild isn't the same as data you can recover.</p></article>
+      <article><h3>Tests were touching a real database</h3><p>A 30 second pause gave it away. The tests use an in-memory database, but the app's startup code still tries the real one.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Decisions I'd defend</h2>
+    <dl class="why">
+      <div><dt>Permissions live in the database, not the login token</dt><dd>A token lasts 30 minutes, so a permission stored in it would too. This costs one extra read per request.</dd></div>
+      <div><dt>Five switches instead of two roles</dt><dd>"Admin or read-only" was too blunt. Nobody can change their own permissions, touch the owner, or grant what they don't have.</dd></div>
+      <div><dt>Duplicates are blocked twice</dt><dd>The app checks first for a clear message. A database rule catches two requests that arrive together.</dd></div>
+      <div><dt>Three layers in the backend</dt><dd>Routes, business rules and database code are separate, so tests can swap in an in-memory database.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>How I built it</h2>
+    <p>I wrote the backend in May 2026, tests first. In December 2026 I used Claude Code, an AI coding assistant, to rebuild the frontend, harden sign-in, add workspaces and permissions, and move to Docker. Each change went in through a pull request.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What it doesn't do yet</h2>
+    <p>It's a portfolio project with no real users. There are no automatic backups, no password reset and no tests on every push, and the list stops at 100 employees. I haven't measured speed under load.</p>
+    <div class="tags"><span>Python</span><span>FastAPI</span><span>MongoDB</span><span>React</span><span>TypeScript</span><span>Docker</span><span>AWS</span><span>nginx</span><span>Terraform</span><span>pytest</span></div>
+    <div class="cta"><a class="pill plain" href="https://ems.13-219-149-188.sslip.io">Try it live</a><a class="pill plain" href="https://github.com/LynbergJean/Employee-management-system">View code</a><a class="pill plain" href="index.html#projects">Back to all projects</a><a class="pill plain" href="https://www.linkedin.com/in/jlynberg/">Message me on LinkedIn</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Built by Lynberg Jean</span><a href="index.html">Home</a></div></footer>
+</body>
+</html>

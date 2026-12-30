@@ -1,0 +1,106 @@
+// Everything you are likely to edit lives here.
+
+// Put your public contact address between the quotes to show it in "Reach out".
+// While it is empty, that section points to LinkedIn.
+const EMAIL = '';
+
+const GH = 'https://github.com/LynbergJean/';
+
+// Put your resume PDF in the site folder and its file name here, such as 'resume.pdf',
+// to add a Resume button at the top.
+const RESUME = '';
+
+// The quick summary beside your photo. The certifications row fills itself in from STUDY.
+const FACTS = [
+  { label: 'Experience', text: "NASA L'SPACE, CDH Engineer Intern", href: '#experience' },
+  { label: 'Education', text: 'Computer Science graduate, University of South Florida', href: '#study' },
+  { label: 'Built', text: 'QueryProof, an AI agent over 7 million flights', href: '#projects' },
+];
+
+// `hidden: true` keeps an entry off the site until its details are ready.
+const JOBS = [
+  {
+    org: 'Citibank', mark: 'C', color: '#7cb7ff',
+    role: '', dates: '', hidden: true,
+    summary: '',
+    points: [],
+  },
+  {
+    org: "NASA L'SPACE", mark: 'N', color: '#ff8a65',
+    role: 'CDH Engineer Intern, Mission Concept Academy', dates: '',
+    summary: 'Helped design the <b>Command and Data Handling system</b> for a lunar rover mission.',
+    points: [
+      'Worked in a multi-disciplinary team on the rover mission concept.',
+      'Developed software protocols for data transmission and sensor integration, aimed at reliability in simulated extreme environments.',
+      'Applied systems engineering principles to meet NASA mission requirements and deadlines.',
+    ],
+  },
+];
+
+// A project shows its `image`, or a drawing named in `art`. `size` is the image's width and height. When one is deployed, put its address in `demo` to add a Live demo link.
+// `page` adds a case study button.
+const PROJECTS = [
+  {
+    name: 'QueryProof', color: '#7dffa0', repo: 'QueryProof', demo: '', page: 'queryproof.html',
+    image: 'img/queryproof-approve.jpg', alt: 'QueryProof showing the SQL it wrote and waiting for approval before running it',
+    text: 'Ask about 7 million US flights in plain English. It writes the SQL, shows it to you before it runs, and answers.',
+    stats: [['39 of 41', 'test questions right'], ['20 of 20', 'test attacks stopped'], ['31%', 'cheaper with model routing'], ['527', 'automated tests']],
+    points: [
+      '<b>Built solo, end to end:</b> agent, evals, backend, security and frontend.',
+      '<b>Safe by design.</b> Each person can only reach the tables they were granted, enforced by the database, not the prompt.',
+      '<b>Measured, not guessed.</b> Saved test runs showed my first model router cost more and scored lower, so I fixed it.',
+    ],
+    tags: ['Python', 'SQL', 'LangGraph', 'LangChain', 'Gemini API', 'FastAPI', 'Oracle', 'MongoDB', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
+  },
+  {
+    name: 'Employee Management System', color: '#d9a7ff', repo: 'Employee-management-system', demo: 'https://ems.13-219-149-188.sslip.io', page: 'ems.html',
+    image: 'img/ems-team.jpg', size: [1501, 1001], alt: 'The Team page, where an admin switches five permissions on or off for each person',
+    text: 'An employee directory where each company gets a private workspace and decides exactly what every person can do.',
+    stats: [['150', 'backend tests'], ['96%', 'of backend code tested'], ['59', 'access and privacy tests'], ['5', 'permissions per person']],
+    points: [
+      '<b>Built solo:</b> backend, frontend, security and deployment to AWS.',
+      '<b>Access checked on every request.</b> Remove a permission and it stops working on the next click.',
+      '<b>Moved from AWS Lambda to Docker</b> on EC2 after serverless weakened the login limits I had tested.',
+    ],
+    tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'MongoDB', 'Docker', 'AWS', 'Terraform'],
+  },
+  {
+    name: 'FitFindr', color: '#ff8a65', repo: 'AI-fit-findr', demo: 'https://fitfindr.13-219-149-188.sslip.io', page: 'fitfindr.html',
+    image: 'img/fitfindr-outfits.jpg', size: [1320, 1090], alt: 'FitFindr suggesting outfits for a job interview, made only of pieces in the closet',
+    text: "Search secondhand clothes in plain English, then get outfits built only from what's in your closet.",
+    stats: [['377', 'listings with real photos'], ['30 of 30', 'occasion checks right'], ['0.1 s', 'search startup, was 5.9'], ['73', 'behavior tests']],
+    points: [
+      '<b>The outfit planner can\'t invent clothes.</b> The AI picks outfit pieces by number, and the server drops any that aren\'t in your closet.',
+      '<b>Safe to leave public.</b> It refuses off-topic requests, caps AI use, and deletes your photos when you leave.',
+      '<b>Grew from a course starter kit.</b> I wrote the semantic search, rewrote the agent and put it online.',
+    ],
+    tags: ['Python', 'Gemini API', 'Pinecone', 'Gradio', 'Docker', 'AWS'],
+  },
+  {
+    name: 'Pinellas Christian Center', color: '#f4dd5b', repo: 'pinellas-christian-center', demo: 'https://pinellas-christian-center.netlify.app', page: 'church.html',
+    image: 'img/church-home.jpg', size: [1338, 735], alt: 'The church home page, with a button to switch between Haitian Creole and English',
+    text: 'A church website in English and Haitian Creole that a pastor can run without a developer.',
+    stats: [['4', 'access levels'], ['54', 'permission tests'], ['79', 'unit tests'], ['2', 'languages']],
+    points: [
+      '<b>Led the project.</b> I set the requirements, chose the technology and worked with a second developer.',
+      '<b>Rules live in the database,</b> so skipping the website doesn\'t get around them.',
+      '<b>Built with AI, checked by tests.</b> Claude Code wrote most of the code, and I approved every live database change.',
+    ],
+    tags: ['Next.js', 'TypeScript', 'React', 'Supabase', 'PostgreSQL'],
+  },
+];
+
+const SKILLS = {
+  'Languages': ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C', 'C++'],
+  'Frameworks': ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Flask', 'Spring Boot'],
+  'AI and data': ['LangGraph', 'LangChain', 'Gemini API', 'PyTorch', 'Pinecone', 'PostgreSQL', 'MongoDB', 'Oracle', 'Supabase'],
+  'Cloud and DevOps': ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
+  'Tools': ['Git', 'Jira', 'Postman', 'Swagger'],
+};
+
+const STUDY = [
+  { title: 'University of South Florida', kind: 'Education', color: '#7dffa0', text: 'B.S. in Computer Science, minor in Mathematics' },
+  { title: 'AWS Cloud Institute', kind: 'Education', color: '#7dffa0', text: 'Cloud computing certification program' },
+  { title: 'AWS Certified Solutions Architect', kind: 'Certification', color: '#7cb7ff', text: 'Amazon Web Services, July 2026' },
+  { title: 'AWS Certified Cloud Practitioner', kind: 'Certification', color: '#7cb7ff', text: 'Amazon Web Services, 2025' },
+];

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FitFindr case study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Lynberg Jean">
+<meta name="description" content="How Lynberg Jean built FitFindr, an AI assistant that finds secondhand clothes and styles them with what you own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case" style="--c:#ff8a65">
+<header class="solid"><nav aria-label="Main"><a class="back" href="index.html">Lynberg <em>Jean</em></a><a class="pill plain" href="https://github.com/LynbergJean/AI-fit-findr">View code</a></nav></header>
+<main>
+  <section class="wrap top">
+    <h1>FitFindr</h1>
+    <p class="lead">Search secondhand clothes in plain English, then get outfits built only from what's in your closet.</p>
+    <p class="by">I started from a course starter kit with mock data and a first agent. I wrote the semantic search, rewrote the agent, and added everything else on this page.</p>
+    <div class="cta"><a class="pill plain" href="https://fitfindr.13-219-149-188.sslip.io">Try it live</a></div>
+    <dl class="stats">
+      <div><dt>377</dt><dd>listings with real product photos</dd></div>
+      <div><dt>30 of 30</dt><dd>checks right on what counts as an occasion</dd></div>
+      <div><dt>0.1 s</dt><dd>to prepare search at startup, down from 5.9</dd></div>
+      <div><dt>73</dt><dd>behavior tests, plus a data check on every listing</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Why it exists</h2>
+    <p>Secondhand listings are one-off items with messy descriptions, so keyword search misses things. And whether something is worth buying depends on what you already own, which a shop can't see.</p>
+    <p>AI adds its own problems. <b>It will happily suggest clothes you don't have, and on a public site it will answer anything, on your bill.</b></p>
+  </section>
+
+  <section class="wrap">
+    <h2>What using it looks like</h2>
+    <div class="shots">
+      <figure><img src="img/fitfindr-search.jpg" width="1320" height="1090" alt="FitFindr answering a request for a cozy layer under $40 with sweaters, their photos and prices"><figcaption>"A cozy layer" is matched by meaning. "Under $40" is a hard limit.</figcaption></figure>
+      <figure><img src="img/fitfindr-outfits.jpg" width="1320" height="1090" alt="FitFindr suggesting two outfits for a job interview at a startup, each made of pieces from the closet"><figcaption>Outfits for a job interview, using only pieces in the closet.</figcaption></figure>
+    </div>
+    <p class="fine">Answers from the live app, shown again in its own screens. The product photos are real. Prices, sizes and sellers are made up for the demo.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>How an outfit gets made</h2>
+    <ol class="steps">
+      <li><b>Limits first.</b> Text length and request counts are checked before anything reaches the AI.</li>
+      <li><b>Is this an occasion?</b> A separate, strict check asks only that. "Job interview" passes. "Buffer overflows" doesn't.</li>
+      <li><b>The closet becomes a numbered list.</b> The AI has to answer with numbers, not descriptions.</li>
+      <li class="key"><b>The server checks every number.</b> Pieces that don't exist or repeat are dropped, so it can't dress you in clothes you don't own.</li>
+      <li><b>Thin outfits are thrown out.</b> Each one needs at least two real pieces.</li>
+      <li><b>You see the photos.</b> Each outfit comes with a short reason it works.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>What went wrong, and what I changed</h2>
+    <div class="cols">
+      <article><h3>It would talk about anything</h3><p>I typed "buffer overflows" as an occasion and got a "Memory Leak Minimalist" outfit. A rule in the prompt held until the closet grew, so I made the check its own request.</p></article>
+      <article><h3>Everyone could see everyone's photos</h3><p>The first version kept all uploads in one folder. I caught it before going public. Each visitor now gets a private folder that's deleted when they leave.</p></article>
+      <article><h3>Deleted listings kept showing up</h3><p>The search database returned IDs in a format my cleanup didn't expect, so old listings stayed. I fixed it and added a test for both formats.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Decisions I'd defend</h2>
+    <dl class="why">
+      <div><dt>Meaning is searched, limits are enforced</dt><dd>Similarity can't promise "under $30". Price and size are strict filters, and style is matched by meaning.</dd></div>
+      <div><dt>Private folders instead of accounts</dt><dd>Sign-up was too much for a demo. The cost is that your closet is gone when you leave.</dd></div>
+      <div><dt>Limits on spending</dt><dd>Each visitor gets 30 AI requests per 10 minutes, and the whole site gets 1,500 a day.</dd></div>
+      <div><dt>Describe each photo once</dt><dd>The AI described all 390 photos one time and the results are saved, so rebuilding the catalog costs nothing.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>How I built it</h2>
+    <p>The semantic search and the agent came first. In December 2026 I used Claude Code, an AI coding assistant, to add the later features, such as photo uploads, outfits by occasion and the safety limits. It runs in a Docker container on AWS EC2.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What it doesn't do yet</h2>
+    <p>I haven't measured search or outfit quality, so I don't claim any. The 30 checks were a small set I picked by hand. One older chat feature still suggests outfits without the number check. Next is a scored set of test searches compared against plain keyword search.</p>
+    <div class="tags"><span>Python</span><span>Gemini API</span><span>Pinecone</span><span>Sentence Transformers</span><span>Gradio</span><span>Docker</span><span>AWS</span><span>pytest</span></div>
+    <div class="cta"><a class="pill plain" href="https://fitfindr.13-219-149-188.sslip.io">Try it live</a><a class="pill plain" href="https://github.com/LynbergJean/AI-fit-findr">View code</a><a class="pill plain" href="index.html#projects">Back to all projects</a><a class="pill plain" href="https://www.linkedin.com/in/jlynberg/">Message me on LinkedIn</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Built by Lynberg Jean</span><a href="index.html">Home</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pinellas Christian Center case study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Lynberg Jean">
+<meta name="description" content="How Lynberg Jean led the build of a bilingual church website with access rules enforced by the database.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case" style="--c:#f4dd5b">
+<header class="solid"><nav aria-label="Main"><a class="back" href="index.html">Lynberg <em>Jean</em></a><a class="pill plain" href="https://github.com/LynbergJean/pinellas-christian-center">View code</a></nav></header>
+<main>
+  <section class="wrap top">
+    <h1>Pinellas Christian Center</h1>
+    <p class="lead">A church website in English and Haitian Creole that a pastor can run without a developer.</p>
+    <p class="by">I led the project: requirements, technology choices and database approvals. I directed Claude Code, an AI coding assistant, which wrote most of the code. A second developer built the contact form.</p>
+    <div class="cta"><a class="pill plain" href="https://pinellas-christian-center.netlify.app">Visit the site</a></div>
+    <dl class="stats">
+      <div><dt>4</dt><dd>access levels, enforced by the database</dd></div>
+      <div><dt>54</dt><dd>tests on who can see or change what</dd></div>
+      <div><dt>79</dt><dd>unit tests</dd></div>
+      <div><dt>12</dt><dd>pull requests, from two developers and an AI assistant</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Why it exists</h2>
+    <p>The church needed one place for announcements, events and videos, in both languages its members speak. The harder requirement was the handover: <b>the pastor has to run it alone, and the church has to be able to keep it if I move on.</b> That shaped most of the technical choices.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What using it looks like</h2>
+    <div class="shots">
+      <figure><img src="img/church-home.jpg" width="1338" height="735" alt="The church home page, with a welcome message and a button to switch between Haitian Creole and English"><figcaption>One button switches the whole site between Kreyòl and English.</figcaption></figure>
+      <figure><img src="img/church-calendar.jpg" width="868" height="477" alt="The weekly calendar, showing Sunday service and highlighting today"><figcaption>The weekly calendar, which leaders edit from their own dashboard.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How it fits together</h2>
+    <ol class="steps">
+      <li><b>One application.</b> Next.js serves the pages and the server code, hosted on Netlify. There's one thing to deploy.</li>
+      <li><b>The server checks the request.</b> When a leader posts, it confirms they're logged in and the post is valid.</li>
+      <li><b>It acts as that person.</b> The post is saved with the leader's own login, not an all-powerful key.</li>
+      <li class="key"><b>The database decides.</b> PostgreSQL row-level security checks every read and write, whatever the website did first.</li>
+      <li><b>No half-finished posts.</b> If saving an attachment's details fails, the server removes the post.</li>
+      <li><b>Changes are versioned.</b> Every database change is a file in the repo, applied in order after I approve it.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>Why the rules live in the database</h2>
+    <p>The browser holds a public database key, so anyone could skip the website and call the database directly. If the rules lived only in the website, they'd be easy to get around.</p>
+    <div class="cols">
+      <article><h3>Visitors and members</h3><p>Visitors read published posts. Members can submit a post for approval and edit it until it's approved, but can't publish.</p></article>
+      <article><h3>Leaders</h3><p>They publish and approve posts, and manage the calendar and videos. They can't change anyone's role.</p></article>
+      <article><h3>Admins</h3><p>Only they change roles, and never their own, so the church can't lock itself out by accident.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Trade-offs I chose</h2>
+    <dl class="why">
+      <div><dt>Supabase and Next.js, not AWS or a separate Python API</dt><dd>Fewer systems for the church to run. The cost is depending on Supabase, whose free plan pauses unused projects.</dd></div>
+      <div><dt>Access rules in the database</dt><dd>They hold even if someone bypasses the website. The cost is that each new feature needs its own rules and tests.</dd></div>
+      <div><dt>Video links, not uploads, on the videos page</dt><dd>Nothing large to store, and the pastor only copies a link. If a video is made private elsewhere, it disappears here.</dd></div>
+      <div><dt>Event times saved as local church time</dt><dd>A 10:00 service stays at 10:00 when the clocks change. It only supports one time zone.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>How I kept AI-written code in check</h2>
+    <div class="cols">
+      <article><h3>Tests act as each kind of user</h3><p>54 database tests try what a visitor, member, leader and admin should and shouldn't be able to do.</p></article>
+      <article><h3>Missing translations fail</h3><p>One of the 79 unit tests fails if either language is missing any wording.</p></article>
+      <article><h3>A person approves the database</h3><p>The AI could write a schema change, but it reached the live database only after I approved it.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What it doesn't do yet</h2>
+    <p>It hasn't launched, so there are no users or results to claim. Before launch it needs email for password resets, the church's remaining details and a fluent speaker's check of the Haitian Creole. Next for engineering: run the tests on every pull request, add the contact form to the permission tests, and protect that form from spam.</p>
+    <div class="tags"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Supabase</span><span>PostgreSQL</span><span>Tailwind CSS</span><span>Netlify</span><span>Claude Code</span></div>
+    <div class="cta"><a class="pill plain" href="https://pinellas-christian-center.netlify.app">Visit the site</a><a class="pill plain" href="https://github.com/LynbergJean/pinellas-christian-center">View code</a><a class="pill plain" href="index.html#projects">Back to all projects</a><a class="pill plain" href="https://www.linkedin.com/in/jlynberg/">Message me on LinkedIn</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Built by Lynberg Jean</span><a href="index.html">Home</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QueryProof case study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Lynberg Jean">
+<meta name="description" content="How Lynberg Jean built QueryProof, an AI agent that turns plain English questions into safe, checked SQL over 7 million US flights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case">
+<header class="solid"><nav aria-label="Main"><a class="back" href="index.html">Lynberg <em>Jean</em></a><a class="pill plain" href="https://github.com/LynbergJean/QueryProof">View code</a></nav></header>
+<main>
+  <section class="wrap top">
+    <h1>QueryProof</h1>
+    <p class="lead">Ask about US air travel in plain English. It writes the SQL, shows it to you before it runs, and answers.</p>
+    <p class="by">Built solo, end to end: agent, evals, backend, security and frontend.</p>
+    <dl class="stats">
+      <div><dt>39 of 41</dt><dd>test questions answered correctly</dd></div>
+      <div><dt>31% cheaper</dt><dd>per question than using one strong model</dd></div>
+      <div><dt>20 of 20</dt><dd>test attacks stopped by the safety model</dd></div>
+      <div><dt>527</dt><dd>automated tests</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Why it exists</h2>
+    <p>Letting an AI write SQL against a real database is easy to demo and hard to trust. It can write a wrong query that still runs, or be talked into reading tables the user shouldn't see. And without measurement, you can't tell if a change made it better or worse.</p>
+    <p>I built QueryProof around three questions: <b>is the answer right, is this person allowed to see it, and what did it cost?</b></p>
+  </section>
+
+  <section class="wrap">
+    <h2>What using it looks like</h2>
+    <div class="shots">
+      <figure><img src="img/queryproof-approve.jpg" width="1320" height="1140" alt="QueryProof showing the SQL it wrote, with buttons to run it or ask the AI to change it"><figcaption>It writes the SQL, then waits. You can run it, edit it, or ask for a change.</figcaption></figure>
+      <figure><img src="img/queryproof-answer.jpg" width="1320" height="1140" alt="QueryProof answering that 7.8% of flights leaving O'Hare were cancelled on snowy days, with the result table"><figcaption>The answer comes back with the data behind it.</figcaption></figure>
+    </div>
+    <p class="fine">The app's own screens, replaying a question, query and result from a saved test run.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>How a question becomes an answer</h2>
+    <ol class="steps">
+      <li><b>Sign-in and limits.</b> The backend checks who you are, whether you're paused or banned, and how fast you're asking.</li>
+      <li><b>Safety and routing, together.</b> One model looks for attacks while another picks which of five models should answer.</li>
+      <li><b>The agent writes SQL.</b> A LangGraph agent drafts a query using a guide to what the data means.</li>
+      <li class="key"><b>A person approves it.</b> The agent pauses and saves its state, so the approval can arrive later.</li>
+      <li><b>The guard and the database.</b> Only one read-only SELECT gets through, on a connection limited to your tables.</li>
+      <li><b>A last check.</b> Answers that repeat the system's instructions are withheld.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>Results</h2>
+    <p>Easy questions go to cheap models. That made it 31% cheaper and nearly twice as fast, for two fewer correct answers. I chose that trade on purpose.</p>
+    <div class="bars">
+      <div><h3>Cost per question</h3>
+        <p><span>One strong model</span><i style="width:100%"></i><b>$0.0184</b></p>
+        <p class="win"><span>With routing</span><i style="width:69%"></i><b>$0.0127</b></p></div>
+      <div><h3>Typical time to answer</h3>
+        <p><span>One strong model</span><i style="width:100%"></i><b>10.2 s</b></p>
+        <p class="win"><span>With routing</span><i style="width:55%"></i><b>5.6 s</b></p></div>
+      <div><h3>Correct answers, out of 41</h3>
+        <p><span>One strong model</span><i style="width:100%"></i><b>41</b></p>
+        <p class="win"><span>With routing</span><i style="width:95%"></i><b>39</b></p></div>
+    </div>
+    <p class="fine">With 41 questions, the 95% ranges are 91 to 100% for one model and 84 to 99% with routing, so the gap could be chance. Every run is saved in the <a href="https://github.com/LynbergJean/QueryProof/blob/main/docs/EVAL_HISTORY.md">eval history</a>.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>What testing taught me</h2>
+    <div class="cols">
+      <article><h3>My router made things worse at first</h3><p>It scored 37 of 41 and cost more than one strong model, because failed answers were retried on the most expensive model. Retrying on a mid-tier model halved the cost.</p></article>
+      <article><h3>The bug was in the grader</h3><p>Two answers marked wrong were right. The database returned 35 where the grader expected 34.97. Fixing the grader moved the score from 39 to 41.</p></article>
+      <article><h3>Two rewrites changed nothing</h3><p>I moved the agent to LangGraph, then to LangChain. No question's result changed, which is how I knew the rewrites were safe.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Decisions I'd defend</h2>
+    <dl class="why">
+      <div><dt>Access rules live in the database, not the prompt</dt><dd>A prompt rule can be talked around. A database permission can't.</dd></div>
+      <div><dt>The safety check fails closed</dt><dd>If the safety model errors or returns something unreadable, the message is blocked.</dd></div>
+      <div><dt>Grade the result, not the wording</dt><dd>Two different queries can both be right, so the tests compare what they return.</dd></div>
+      <div><dt>Failures become tests</dt><dd>Failed and edited queries go to a review queue, where an admin can turn them into new test questions.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>What it doesn't do yet</h2>
+    <p>41 questions is a small test set. The safety model also wrongly blocked 1 of 30 real questions. It runs on a single AWS server with Docker, and new accounts need an admin to give them tables before they can ask anything. Next, I'm adding tracing to see where time goes.</p>
+    <div class="tags"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>Gemini API</span><span>FastAPI</span><span>Oracle</span><span>MongoDB</span><span>React</span><span>TypeScript</span><span>Docker</span><span>GitHub Actions</span></div>
+    <div class="cta"><a class="pill plain" href="https://github.com/LynbergJean/QueryProof">View code</a><a class="pill plain" href="index.html#projects">Back to all projects</a><a class="pill plain" href="https://www.linkedin.com/in/jlynberg/">Message me on LinkedIn</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Built by Lynberg Jean</span><a href="index.html">Home</a></div></footer>
+</body>
+</html>
