@@ -53,7 +53,7 @@ const PROJECTS = [
     tags: ['Python', 'SQL', 'LangGraph', 'LangChain', 'Gemini API', 'FastAPI', 'Oracle', 'MongoDB', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
   },
   {
-    name: 'Employee Management System', color: '#d9a7ff', repo: 'Employee-management-system', demo: '', page: 'ems.html',
+    name: 'Employee Management System', color: '#d9a7ff', repo: 'Employee-management-system', demo: 'https://ems.13-219-149-188.sslip.io', page: 'ems.html',
     image: 'img/ems-team.jpg', size: [1501, 1001], alt: 'The Team page, where an admin switches five permissions on or off for each person',
     text: 'An employee directory where each company gets a private workspace and decides exactly what every person can do.',
     stats: [['150', 'backend tests'], ['96%', 'of backend code tested'], ['59', 'access and privacy tests'], ['5', 'permissions per person']],
