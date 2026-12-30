@@ -37,7 +37,7 @@ const JOBS = [
   },
 ];
 
-// The first project gets the large card. When one is deployed, put its address in `demo` to add a Live demo link.
+// A project with an `image` gets a large card. `size` is the image's width and height. When one is deployed, put its address in `demo` to add a Live demo link.
 // `page` adds a case study button.
 const PROJECTS = [
   {
@@ -53,14 +53,16 @@ const PROJECTS = [
     tags: ['Python', 'SQL', 'LangGraph', 'LangChain', 'Gemini API', 'FastAPI', 'Oracle', 'MongoDB', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
   },
   {
-    name: 'Employee Management System', art: 'staff', color: '#d9a7ff', repo: 'Employee-management-system', demo: '',
-    text: 'A full-stack app for staff records, with a dashboard and department reports.',
+    name: 'Employee Management System', color: '#d9a7ff', repo: 'Employee-management-system', demo: '', page: 'ems.html',
+    image: 'img/ems-team.jpg', size: [1501, 1001], alt: 'The Team page, where an admin switches five permissions on or off for each person',
+    text: 'An employee directory where each company gets a private workspace and decides exactly what every person can do.',
+    stats: [['150', 'backend tests'], ['96%', 'of backend code tested'], ['59', 'access and privacy tests'], ['5', 'permissions per person']],
     points: [
-      'Admins can edit and users can only read, enforced with signed login tokens.',
-      'Terraform deploys the API to AWS Lambda, with MongoDB on EC2.',
-      'Rate limits slow down password guessing. Both ends have tests.',
+      '<b>Built solo:</b> backend, frontend, security and deployment to AWS.',
+      '<b>Access checked on every request.</b> Remove a permission and it stops working on the next click.',
+      '<b>Moved from AWS Lambda to Docker</b> on EC2 after serverless weakened the login limits I had tested.',
     ],
-    tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'MongoDB', 'AWS', 'Terraform'],
+    tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'MongoDB', 'Docker', 'AWS', 'Terraform'],
   },
   {
     name: 'FitFindr', art: 'fit', color: '#ff8a65', repo: 'AI-fit-findr', demo: '',
