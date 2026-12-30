@@ -77,14 +77,16 @@ const PROJECTS = [
     tags: ['Python', 'Gemini API', 'Pinecone', 'Gradio', 'Docker', 'AWS'],
   },
   {
-    name: 'Pinellas Christian Center', art: 'church', color: '#f4dd5b', repo: 'pinellas-christian-center', demo: '',
-    text: 'A church site for announcements and a weekly calendar, in Haitian Creole and English.',
+    name: 'Pinellas Christian Center', color: '#f4dd5b', repo: 'pinellas-christian-center', demo: 'https://pinellas-christian-center.netlify.app', page: 'church.html',
+    image: 'img/church-home.jpg', size: [1338, 735], alt: 'The church home page, with a button to switch between Haitian Creole and English',
+    text: 'A church website in English and Haitian Creole that a pastor can run without a developer.',
+    stats: [['4', 'access levels'], ['54', 'permission tests'], ['79', 'unit tests'], ['2', 'languages']],
     points: [
-      'Leaders post and approve updates from their own dashboard.',
-      'Four access levels, enforced by the database itself.',
-      'Large text and buttons, because many members read on phones.',
+      '<b>Led the project.</b> I set the requirements, chose the technology and worked with a second developer.',
+      '<b>Rules live in the database,</b> so skipping the website doesn\'t get around them.',
+      '<b>Built with AI, checked by tests.</b> Claude Code wrote most of the code, and I approved every live database change.',
     ],
-    tags: ['Next.js', 'Supabase', 'PostgreSQL'],
+    tags: ['Next.js', 'TypeScript', 'React', 'Supabase', 'PostgreSQL'],
   },
 ];
 
