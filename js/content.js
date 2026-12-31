@@ -35,9 +35,9 @@ const JOBS = [
     summary: "I build and maintain Java and Spring Boot services that help the bank prepare the reports it files with <b>government regulators</b>.",
     points: [
       "<b>Built an automated check</b> that scans the database for items that still need to be set up and emails the list to the team. It saves an estimated 3 to 5 hours of manual checking.",
-      '<b>Cut local restart time from 55 seconds to under 20</b> by creating a Spring Boot library that two services now use.',
+      '<b>Cut local restart time by more than 60%,</b> from 55 seconds to under 20, by creating a Spring Boot library that two services now use.',
       '<b>Built a reusable feature other developers can plug into.</b> They add a new form by filling in settings instead of writing new code. It covers 9 forms and 37 report tabs.',
-      '<b>Updated 152 outdated dependencies and removed 16 unused libraries.</b> Some updates stopped the app from starting, so I fixed those to keep the service running.',
+      "<b>Updated 152 outdated dependencies and cut one service's list by 45%.</b> Some updates stopped the app from starting, so I fixed those to keep the service running.",
       '<b>Led a framework upgrade with an AI coding agent,</b> checking more than 1,500 tests for new failures.',
     ],
   },
