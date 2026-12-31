@@ -34,7 +34,7 @@ const JOBS = [
     role: 'Gen AI Software Engineer', dates: 'Aug 2026 to present',
     summary: "I build and maintain Java and Spring Boot services that help the bank prepare the reports it files with <b>government regulators</b>.",
     points: [
-      "<b>Built an automated check</b> that scans the database for items that still need to be set up and emails the list to the team. It's designed to save an estimated 3 to 5 hours of manual checking.",
+      "<b>Built an automated check</b> that scans the database for items that still need to be set up and emails the list to the team. It saves an estimated 3 to 5 hours of manual checking.",
       '<b>Cut local restart time from 55 seconds to under 20</b> by creating a Spring Boot library that two services now use.',
       '<b>Built a reusable feature other developers can plug into.</b> They add a new form by filling in settings instead of writing new code. It covers 9 forms and 37 report tabs.',
       '<b>Updated 152 outdated dependencies and removed 16 unused libraries.</b> Some updates stopped the app from starting, so I fixed those to keep the service running.',
@@ -118,7 +118,7 @@ const SKILLS = {
 };
 
 const STUDY = [
-  { title: 'University of South Florida', kind: 'Education', color: '#7dffa0', text: 'Degree in Computer Science, minor in Mathematics' },
+  { title: 'University of South Florida', kind: 'Education', color: '#7dffa0', text: 'B.S. in Computer Science, minor in Mathematics' },
   { title: 'AWS Cloud Institute', kind: 'Education', color: '#7dffa0', text: 'Cloud computing certification program' },
   { title: 'AWS Certified Solutions Architect', kind: 'Certification', color: '#7cb7ff', text: 'Amazon Web Services, 2026' },
   { title: 'AWS Certified Cloud Practitioner', kind: 'Certification', color: '#7cb7ff', text: 'Amazon Web Services, 2025' },
