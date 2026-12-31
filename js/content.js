@@ -43,8 +43,8 @@ const JOBS = [
   },
   {
     org: "NASA L'SPACE", mark: 'N', color: '#ff8a65',
-    role: 'CDH Engineer Intern, Mission Concept Academy', dates: 'Summer 2026',
-    summary: 'Helped design the <b>Command and Data Handling system</b> for a lunar rover mission.',
+    role: 'Student Engineer, Command and Data Handling', dates: 'Summer 2026',
+    summary: 'A student program through Arizona State University, where I helped design the <b>Command and Data Handling system</b> for a lunar rover mission.',
     points: [
       'Worked in a multi-disciplinary team on the rover mission concept.',
       'Developed software protocols for data transmission and sensor integration, aimed at reliability in simulated extreme environments.',
