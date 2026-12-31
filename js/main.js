@@ -36,6 +36,7 @@
   /* Contact: add the address once EMAIL is set in content.js */
   if (EMAIL) {
     const link = 'mailto:' + EMAIL;
+    $('#cta a[href*="linkedin"]').remove(); // keeps the buttons on one line; LinkedIn stays in the header
     $('#cta').insertAdjacentHTML('beforeend', `<a class="pill plain" href="${link}">${icon('mail')} Email</a>`);
     $('#main-contact').href = link; $('#main-contact').textContent = EMAIL;
     $('.social').insertAdjacentHTML('beforeend', `<a href="${link}" aria-label="Email">${icon('mail')}</a>`);

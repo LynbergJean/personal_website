@@ -2,13 +2,13 @@
 
 // Put your public contact address between the quotes to show it in "Reach out".
 // While it is empty, that section points to LinkedIn.
-const EMAIL = '';
+const EMAIL = 'lynberg281@gmail.com';
 
 const GH = 'https://github.com/LynbergJean/';
 
 // Put your resume PDF in the site folder and its file name here, such as 'resume.pdf',
 // to add a Resume button at the top.
-const RESUME = '';
+const RESUME = 'lynberg-jean-resume.pdf';
 
 // The quick summary beside your photo. The certifications row fills itself in from STUDY.
 const FACTS = [
