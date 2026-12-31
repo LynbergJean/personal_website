@@ -28,7 +28,10 @@
 
   const certs = STUDY.filter(s => s.kind === 'Certification').map(s => `<a class="cert" href="#study">${icon('shield')}${s.title}</a>`).join('');
   $('#facts').innerHTML = FACTS.map(f => `<div><dt>${f.label}</dt><dd><a href="${f.href}">${f.text}</a></dd></div>`).join('') + (certs ? `<div><dt>Certified</dt><dd class="certs">${certs}</dd></div>` : '');
-  if (RESUME) $('#cta').insertAdjacentHTML('afterbegin', `<a class="pill" href="${RESUME}">Resume <span>${icon('out')}</span></a>`);
+  if (RESUME) {
+    $('#cta .pill').insertAdjacentHTML('afterend', `<a class="pill plain" href="${RESUME}" download>${icon('down')} Resume</a>`);
+    $('#ways').insertAdjacentHTML('afterbegin', `<a href="${RESUME}" download>${icon('down')}<b>Resume</b><span>Download the PDF</span></a>`);
+  }
 
   /* Contact: add the address once EMAIL is set in content.js */
   if (EMAIL) {
