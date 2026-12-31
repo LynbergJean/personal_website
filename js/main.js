@@ -19,6 +19,8 @@
 
   $('#project-list').innerHTML = PROJECTS.map(p => `<article class="proj lead-proj" id="p-${slug(p.name)}" style="--c:${p.color}">${p.image ? `<a class="shot" href="${p.page || GH + p.repo}"><img src="${p.image}" alt="${p.alt}" width="${(p.size || [1320, 1140])[0]}" height="${(p.size || [1320, 1140])[1]}"></a>` : `<div class="art">${ART[p.art] || ''}</div>`}<div class="body"><h3>${p.name}</h3><p>${p.text}</p>${p.stats ? `<dl class="stats">${p.stats.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>` : ''}<ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>${tags(p.tags)}<div class="go">${p.page ? `<a href="${p.page}">Read the case study ${icon('out')}</a>` : ''}<a href="${GH + p.repo}">View code ${icon('out')}</a>${p.demo ? `<a href="${p.demo}">Live demo ${icon('out')}</a>` : ''}</div></div></article>`).join('');
 
+  $('#ai-list').innerHTML = AI_WORK.map(w => `<li><b>${w.title}</b>${w.text}<br><a href="${w.page}">${w.project} ${icon('out')}</a></li>`).join('');
+
   const uses = s => PROJECTS.filter(p => p.tags?.includes(s));
   $('#skill-rows').innerHTML = Object.entries(SKILLS).map(([k, v]) => `<div class="skill"><h3>${k}</h3><div>${v.map(s => uses(s).length ? `<button aria-pressed="false" data-skill="${s}">${s}</button>` : `<span>${s}</span>`).join('')}</div></div>`).join('');
 
@@ -26,11 +28,15 @@
 
   const certs = STUDY.filter(s => s.kind === 'Certification').map(s => `<a class="cert" href="#study">${icon('shield')}${s.title}</a>`).join('');
   $('#facts').innerHTML = FACTS.map(f => `<div><dt>${f.label}</dt><dd><a href="${f.href}">${f.text}</a></dd></div>`).join('') + (certs ? `<div><dt>Certified</dt><dd class="certs">${certs}</dd></div>` : '');
-  if (RESUME) $('#cta').insertAdjacentHTML('afterbegin', `<a class="pill" href="${RESUME}">Resume <span>${icon('out')}</span></a>`);
+  if (RESUME) {
+    $('#cta .pill').insertAdjacentHTML('afterend', `<a class="pill plain" href="${RESUME}" download>${icon('down')} Resume</a>`);
+    $('#ways').insertAdjacentHTML('afterbegin', `<a href="${RESUME}" download>${icon('down')}<b>Resume</b><span>Download the PDF</span></a>`);
+  }
 
   /* Contact: add the address once EMAIL is set in content.js */
   if (EMAIL) {
     const link = 'mailto:' + EMAIL;
+    $('#cta a[href*="linkedin"]').remove(); // keeps the buttons on one line; LinkedIn stays in the header
     $('#cta').insertAdjacentHTML('beforeend', `<a class="pill plain" href="${link}">${icon('mail')} Email</a>`);
     $('#main-contact').href = link; $('#main-contact').textContent = EMAIL;
     $('.social').insertAdjacentHTML('beforeend', `<a href="${link}" aria-label="Email">${icon('mail')}</a>`);

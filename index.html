@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Lynberg Jean</title>
+<title>Lynberg Jean, AI engineer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Lynberg Jean">
-<meta name="description" content="Lynberg Jean, software engineer and Computer Science graduate of the University of South Florida. Projects in applied AI, cloud and full-stack web.">
+<meta name="description" content="Lynberg Jean, AI engineer building apps on LLM APIs: agents, retrieval, evals and guardrails. Computer Science graduate of the University of South Florida.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23ff8a65'>L</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#experience">Skip to content</a>
+<a class="skip" href="#ai-work">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 <div id="spotlight" aria-hidden="true"></div>
 
@@ -25,6 +25,7 @@
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></g></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5 20 5.5v6c0 5-3.4 8.3-8 10-4.6-1.700-8-5-8-10v-6Zm-3.500 9.300 2.500 2.500 4.700-4.900"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-6-6 6 6 6-6M4 21h16"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M8 6h10v10"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="m14.500 5-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="m9.500 5 7 7-7 7"/></symbol>
@@ -33,7 +34,7 @@
 <header id="top-bar">
   <nav aria-label="Main">
     <div class="links" id="nav-links">
-      <a href="#home">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+      <a href="#ai-work">AI work</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
       <span class="gap" aria-hidden="true"></span>
       <a href="#skills">Skills</a><a href="#study">Education</a><a href="#contact">Contact</a>
     </div>
@@ -53,7 +54,7 @@
       <img class="photo" src="img/portrait.jpg" width="987" height="1234" alt="Lynberg Jean in a light green suit, sitting on a bench by pink flowers on campus">
       <div class="intro">
       <h1>Lynberg <em>Jean</em></h1>
-      <p class="lead"><b class="g">Software engineer</b> building with <b class="g">applied AI</b> and the <b class="y">cloud</b>. Open to new roles.</p>
+      <p class="lead"><b class="g">AI engineer</b> building apps on <b class="y">LLM APIs</b>: agents, retrieval, evals and guardrails. Open to new roles.</p>
       <dl class="facts" id="facts"></dl>
       <div class="cta" id="cta">
         <a class="pill" href="#projects">See my projects <span><svg><use href="#i-out"/></svg></span></a>
@@ -63,14 +64,20 @@
     </div>
   </section>
 
-  <section id="experience" class="wrap">
-    <h2>Experience</h2>
-    <div class="timeline" id="jobs"></div>
+  <section id="ai-work" class="wrap">
+    <h2>What I build with LLMs</h2>
+    <p class="sub">Each one links to the project that shows it.</p>
+    <ul class="steps" id="ai-list"></ul>
   </section>
 
   <section id="projects" class="wrap">
     <h2>Projects</h2>
     <div class="grid" id="project-list"></div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline" id="jobs"></div>
   </section>
 
   <section id="skills" class="wrap">
