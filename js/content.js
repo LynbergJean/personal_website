@@ -57,7 +57,7 @@ const JOBS = [
 // `page` adds a case study button.
 const PROJECTS = [
   {
-    name: 'QueryProof', color: '#7dffa0', repo: 'QueryProof', demo: '', page: 'queryproof.html',
+    name: 'QueryProof', color: '#7dffa0', repo: 'QueryProof', demo: 'https://13-219-149-188.sslip.io', page: 'queryproof.html',
     image: 'img/queryproof-approve.jpg', alt: 'QueryProof showing the SQL it wrote and waiting for approval before running it',
     text: 'Ask about 7 million US flights in plain English. It writes the SQL, shows it to you before it runs, and answers.',
     stats: [['39 of 41', 'test questions right'], ['20 of 20', 'test attacks stopped'], ['31%', 'cheaper with model routing'], ['527', 'automated tests']],
