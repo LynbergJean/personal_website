@@ -36,7 +36,7 @@ const JOBS = [
     points: [
       "<b>Built an automated check</b> that scans the database for items that still need to be set up and emails the list to the team. It saves an estimated 3 to 5 hours of manual checking.",
       '<b>Cut local restart time by more than 60%,</b> from 55 seconds to under 20, by creating a Spring Boot library that two services now use.',
-      '<b>Built a reusable feature other developers can plug into.</b> They add a new form by filling in settings instead of writing new code. It covers 9 forms and 37 report tabs.',
+      '<b>Built a reusable feature that creates report forms from a settings file.</b> Developers put a SQL query in a YAML file and it builds the form, with no new Java code. It also replaced an older custom-built feature, which cut tech debt, and it now covers 9 forms and 37 report tabs.',
       "<b>Updated 152 outdated dependencies and cut one service's list by 45%.</b> Some updates stopped the app from starting, so I fixed those to keep the service running.",
       '<b>Led a framework upgrade with an AI coding agent,</b> checking more than 1,500 tests for new failures.',
     ],
