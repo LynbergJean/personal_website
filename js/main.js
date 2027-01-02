@@ -1,5 +1,5 @@
 {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const $ = (s, el = document) => el.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -15,18 +15,24 @@
 
   /* Fill the page from content.js */
   const jobs = JOBS.filter(j => !j.hidden);
-  $('#jobs').innerHTML = jobs.map(j => `<article class="job" style="--c:${j.color}"><span class="mark" aria-hidden="true">${j.mark}</span><div><div class="line"><h3>${j.org}</h3>${j.dates ? `<span class="date">${j.dates}</span>` : ''}</div><p class="role">${j.role}</p><p class="sum">${j.summary}</p>${j.points.length ? `<ul>${j.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}</div></article>`).join('');
+  $('#jobs').innerHTML = jobs.map(j => `<article class="job" style="--c:${j.color}"><span class="mark" aria-hidden="true">${j.mark}</span><div><div class="line"><h3>${j.org}</h3>${j.dates ? `<span class="date">${j.dates}</span>` : ''}</div><p class="role">${j.role}</p><p class="sum">${j.summary}</p>${j.points.length ? `<ul>${j.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}${tags(j.tags)}</div></article>`).join('');
 
   $('#project-list').innerHTML = PROJECTS.map(p => `<article class="proj lead-proj" id="p-${slug(p.name)}" style="--c:${p.color}">${p.image ? `<a class="shot" href="${p.page || GH + p.repo}"><img src="${p.image}" alt="${p.alt}" width="${(p.size || [1320, 1140])[0]}" height="${(p.size || [1320, 1140])[1]}"></a>` : `<div class="art">${ART[p.art] || ''}</div>`}<div class="body"><h3>${p.name}</h3><p>${p.text}</p>${p.stats ? `<dl class="stats">${p.stats.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>` : ''}<ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>${tags(p.tags)}<div class="go">${p.page ? `<a href="${p.page}">Read the case study ${icon('out')}</a>` : ''}<a href="${GH + p.repo}">View code ${icon('out')}</a>${p.demo ? `<a href="${p.demo}">Live demo ${icon('out')}</a>` : ''}</div></div></article>`).join('');
 
   $('#ai-list').innerHTML = AI_WORK.map(w => `<li><b>${w.title}</b>${w.text}<br><a href="${w.page}">${w.project} ${icon('out')}</a></li>`).join('');
 
-  const uses = s => PROJECTS.filter(p => p.tags?.includes(s));
+  const uses = s => [
+    ...jobs.filter(j => j.tags?.includes(s)).map(j => ({ text: 'my work at ' + j.org, href: '#experience' })),
+    ...PROJECTS.filter(p => p.tags?.includes(s)).map(p => ({ text: p.name, href: '#projects', project: p.name })),
+    ...(SKILL_NOTES[s] ? [SKILL_NOTES[s]] : []),
+  ];
   $('#skill-rows').innerHTML = Object.entries(SKILLS).map(([k, v]) => `<div class="skill"><h3>${k}</h3><div>${v.map(s => uses(s).length ? `<button aria-pressed="false" data-skill="${s}">${s}</button>` : `<span>${s}</span>`).join('')}</div></div>`).join('');
 
-  $('#study-list').innerHTML = STUDY.map(s => `<article style="--c:${s.color}"><span>${s.kind}</span><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
+  const study = kind => STUDY.filter(s => s.kind === kind).map(s => `<article style="--c:${s.color}"><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
+  $('#study-list').innerHTML = study('Education');
+  $('#cert-list').innerHTML = study('Certification');
 
-  const certs = STUDY.filter(s => s.kind === 'Certification').map(s => `<a class="cert" href="#study">${icon('shield')}${s.title}</a>`).join('');
+  const certs = STUDY.filter(s => s.kind === 'Certification').map(s => `<a class="cert" href="#certs">${icon('shield')}${s.title}</a>`).join('');
   $('#facts').innerHTML = FACTS.map(f => `<div><dt>${f.label}</dt><dd><a href="${f.href}">${f.text}</a></dd></div>`).join('') + (certs ? `<div><dt>Certified</dt><dd class="certs">${certs}</dd></div>` : '');
   if (RESUME) {
     $('#cta .pill').insertAdjacentHTML('afterend', `<a class="pill plain" href="${RESUME}" download>${icon('down')} Resume</a>`);
@@ -60,14 +66,19 @@
     cards.forEach(c => c.classList.toggle('hit', c === card));
   };
 
-  /* Skills show the projects that use them */
+  /* Skills show where they were used */
   const pickSkill = s => {
     let on = false;
     $$('[data-skill]').forEach(b => {
       const hit = b.dataset.skill === s && b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', hit); on ||= hit;
     });
-    $('#used').innerHTML = on ? `${s} is used in ` + uses(s).map(p => `<a href="#projects" data-project="${p.name}">${p.name}</a>`).join(', ') : '';
+    $('#used').innerHTML = on ? `I used ${s} in ` + uses(s).map(u => `<a href="${u.href}"${u.project ? ` data-project="${u.project}"` : ''}>${u.text}</a>`).join(', ') : '';
+  };
+  const showSkill = s => {
+    const b = $$('#skill-rows button, #skill-rows span').find(x => x.textContent === s);
+    if (b.dataset.skill && b.getAttribute('aria-pressed') !== 'true') pickSkill(s);
+    b.scrollIntoView({ block: 'center' });
   };
   $('#skill-rows').onclick = e => { const b = e.target.closest('[data-skill]'); if (b) pickSkill(b.dataset.skill); };
   $('#used').onclick = e => { const a = e.target.closest('[data-project]'); if (a) { e.preventDefault(); openProject(a.dataset.project); } };
@@ -140,13 +151,30 @@
 
   /* Search */
   const box = $('#search'), q = $('#q');
+  const split = s => s.toLowerCase().split(/[^a-z0-9+#.]+/).filter(Boolean);
+  const entry = (t, k, href, more = '', go) => ({ t, k, href, go, words: split(t), extra: split(more + ' ' + (SEARCH_WORDS[t] || '')) });
   const INDEX = [
-    ...spots.map(([a]) => ({ t: a.textContent, k: 'Section', href: a.getAttribute('href') })),
-    ...PROJECTS.map(p => ({ t: p.name, k: 'Project', more: p.text + ' ' + p.tags.join(' '), href: '#projects', go: () => openProject(p.name) })),
-    ...jobs.map(j => ({ t: j.org, k: 'Experience', more: j.role, href: '#experience' })),
-    ...STUDY.map(s => ({ t: s.title, k: s.kind, more: s.text, href: '#study' })),
-    ...Object.values(SKILLS).flat().map(s => ({ t: s, k: 'Skill', href: '#skills' })),
+    ...$$('main > section:not(#home)').map(s => entry($('#' + s.id + ' h2').textContent, 'Section', '#' + s.id, SEARCH_WORDS['#' + s.id])),
+    ...PROJECTS.map(p => entry(p.name, 'Project', '#projects', p.tags.join(' '), () => openProject(p.name))),
+    ...jobs.map(j => entry(j.org, 'Experience', '#experience', j.role + ' ' + (j.tags || []).join(' '))),
+    ...STUDY.map(s => entry(s.title, s.kind, s.kind === 'Certification' ? '#certs' : '#study', s.text)),
+    ...AI_WORK.map(w => entry(w.title, 'LLM work', '#ai-work', 'llm ai ' + w.project)),
+    ...Object.entries(SKILLS).flatMap(([group, list]) => list.map(s => entry(s, 'Skill', '#skills', group, () => showSkill(s)))),
+    ...(RESUME ? [entry('Resume', 'Download', RESUME, 'cv pdf')] : []),
+    ...$$('#ways a[href^="https"]').map(a => entry($('b', a).textContent, 'Link', a.href, 'profile contact')),
+    ...(EMAIL ? [entry('Email', 'Contact', 'mailto:' + EMAIL, 'mail contact hire')] : []),
   ];
+  /* Every word typed has to start a word in the result. Titles come before related words. */
+  const score = (x, typed) => {
+    const starts = (list, w) => list.some(v => v.startsWith(w) || (w.length > 3 && w.endsWith('s') && v === w.slice(0, -1)));
+    let related = 0;
+    for (const w of typed) {
+      if (starts(x.words, w)) continue;
+      if (w.length < 2 || !starts(x.extra, w)) return 0;
+      related++;
+    }
+    return related ? 1 : x.words[0].startsWith(typed[0]) ? 3 : 2;
+  };
   let hits = [], cur = 0;
   const mark = () => {
     [...$('#hits').children].forEach((a, i) => a.setAttribute('aria-selected', i === cur));
@@ -154,8 +182,8 @@
     else q.removeAttribute('aria-activedescendant');
   };
   const find = () => {
-    const s = q.value.trim().toLowerCase();
-    hits = s ? INDEX.filter(x => (x.t + ' ' + (x.more || '')).toLowerCase().includes(s)).sort((a, b) => b.t.toLowerCase().includes(s) - a.t.toLowerCase().includes(s)) : INDEX.slice(0, 12);
+    const typed = split(q.value);
+    hits = typed.length ? INDEX.map(x => ({ ...x, n: score(x, typed) })).filter(x => x.n).sort((a, b) => b.n - a.n) : INDEX.slice(0, 12);
     cur = 0;
     $('#hits').innerHTML = hits.map((x, i) => `<a id="h${i}" role="option" tabindex="-1" href="${x.href}">${x.t}<span>${x.k}</span></a>`).join('') || '<p>Nothing matches. Try a language or a project name.</p>';
     mark();

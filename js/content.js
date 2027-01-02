@@ -13,7 +13,7 @@ const RESUME = 'lynberg-jean-resume.pdf';
 // The quick summary beside your photo. The certifications row fills itself in from STUDY.
 const FACTS = [
   { label: 'Built', text: 'QueryProof, an AI agent that writes and checks SQL', href: '#projects' },
-  { label: 'Experience', text: 'Citibank, Gen AI Software Engineer', href: '#experience' },
+  { label: 'Experience', text: 'Citibank, Gen AI Software Engineer working in Java and Spring Boot', href: '#experience' },
   { label: 'Education', text: 'Computer Science graduate, University of South Florida', href: '#study' },
 ];
 
@@ -31,8 +31,8 @@ const AI_WORK = [
 const JOBS = [
   {
     org: 'Citibank', mark: 'C', color: '#7cb7ff',
-    role: 'Gen AI Software Engineer', dates: 'Aug 2026 to present',
-    summary: "I build and maintain Java and Spring Boot services that help the bank prepare the reports it files with <b>government regulators</b>.",
+    role: 'Gen AI Software Engineer, Java and Spring Boot', dates: 'Aug 2026 to present',
+    summary: "I build and maintain <b>Java and Spring Boot</b> services that help the bank prepare the reports it files with <b>government regulators</b>.",
     points: [
       "<b>Built an automated check</b> that scans the database for items that still need to be set up and emails the list to the team. It saves an estimated 3 to 5 hours of manual checking.",
       '<b>Cut local restart time by more than 60%,</b> from 55 seconds to under 20, by creating a Spring Boot library that two services now use.',
@@ -40,11 +40,12 @@ const JOBS = [
       "<b>Updated 152 outdated dependencies and cut one service's list by 45%.</b> Some updates stopped the app from starting, so I fixed those to keep the service running.",
       '<b>Led a framework upgrade with an AI coding agent,</b> checking more than 1,500 tests for new failures.',
     ],
+    tags: ['Java', 'Spring Boot', 'SQL', 'YAML'],
   },
   {
     org: "NASA L'SPACE", mark: 'N', color: '#ff8a65',
-    role: 'Student Engineer, Command and Data Handling', dates: 'Summer 2026',
-    summary: 'A student program through Arizona State University, where I helped design the <b>Command and Data Handling system</b> for a lunar rover mission.',
+    role: 'CDH Engineer Intern, Mission Concept Academy', dates: 'Summer 2026',
+    summary: 'Helped design the <b>Command and Data Handling system</b> for a lunar rover mission.',
     points: [
       'Worked in a multi-disciplinary team on the rover mission concept.',
       'Developed software protocols for data transmission and sensor integration, aimed at reliability in simulated extreme environments.',
@@ -115,6 +116,29 @@ const SKILLS = {
   'Databases': ['PostgreSQL', 'MongoDB', 'Oracle', 'Supabase'],
   'Cloud and DevOps': ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
   'Tools': ['Git', 'Jira', 'Postman', 'Swagger'],
+};
+
+// Skills used outside the projects and jobs above, with where they were used.
+const SKILL_NOTES = {
+  'C': { text: 'my data structures and operating systems classes at USF', href: '#study' },
+  'C++': { text: 'my data structures and operating systems classes at USF', href: '#study' },
+};
+
+// Extra words that find things in search, for names people type that aren't in the title.
+const SEARCH_WORDS = {
+  '#ai-work': 'llm llms ai genai gen ai large language models artificial intelligence agents agentic rag evals guardrails prompt',
+  '#projects': 'work portfolio apps demo',
+  '#experience': 'jobs work career citi citibank nasa java spring boot',
+  '#skills': 'tech stack tools languages',
+  '#study': 'usf university degree school college bs computer science',
+  '#certs': 'aws certified certificates',
+  '#contact': 'email hire message reach out linkedin',
+  'QueryProof': 'llm llms ai agent agents agentic genai text-to-sql text2sql query proof flights chatbot',
+  'FitFindr': 'llm llms ai agent agents genai shopping fit finder fashion clothes semantic vector search',
+  'Employee Management System': 'ems staff directory full stack fullstack',
+  'Pinellas Christian Center': 'church website full stack fullstack',
+  'Citibank': 'citi bank genai gen ai java spring boot sql backend',
+  "NASA L'SPACE": 'lspace rover',
 };
 
 const STUDY = [
